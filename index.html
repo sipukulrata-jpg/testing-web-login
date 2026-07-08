@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page Template</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <!-- Decorative background elements -->
+    <div class="login-blob blob-1"></div>
+    <div class="login-blob blob-2"></div>
+
+    <!-- Login card wrapper -->
+    <div class="login-card animate-fade-in">
+      
+      <!-- Brand Logo -->
+      <div class="login-logo">
+        <div class="login-logo-icon">
+          <span>F</span>
+        </div>
+      </div>
+
+      <!-- Header Title -->
+      <div class="login-header">
+        <h1 id="login-title">Login Page Template</h1>
+        <p>Sign in to access your Filament admin panel</p>
+      </div>
+
+      <!-- General Error Alert Banner (Selenium target: #general-error) -->
+      <div id="general-error" class="alert-banner error" style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <span id="general-error-text">Invalid credentials.</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" novalidate>
+        
+        <!-- Email Input Group -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="input-field transition-all" 
+              placeholder="admin@example.com" 
+              required
+              autocomplete="email"
+            >
+          </div>
+          <!-- Targetable error element for selenium -->
+          <div id="email-error" class="error-msg" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="width: 14px; height: 14px;">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <span>Email is required.</span>
+          </div>
+        </div>
+
+        <!-- Password Input Group -->
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <label class="form-label" for="password" style="margin-bottom: 0;">Password</label>
+            <a href="#" class="forgot-link transition-all" id="forgot-password">Forgot password?</a>
+          </div>
+          <div class="input-wrapper">
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              class="input-field transition-all" 
+              placeholder="••••••••" 
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          <!-- Targetable error element for selenium -->
+          <div id="password-error" class="error-msg" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="width: 14px; height: 14px;">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <span>Password must be at least 6 characters.</span>
+          </div>
+        </div>
+
+        <!-- Form Actions (Remember me) -->
+        <div class="form-actions">
+          <label class="checkbox-label" for="remember-me">
+            <input type="checkbox" id="remember-me" name="remember" class="checkbox-input">
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="login-submit" class="btn-primary transition-all">
+          <span>Sign in</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+
+      </form>
+
+      <!-- Demo Info Card (Hidden by default, can assist testers) -->
+      <div style="margin-top: 1.5rem; padding: 0.75rem 1rem; background-color: var(--slate-100); border-radius: var(--radius-md); font-size: 0.75rem; border: 1px solid var(--slate-200); color: var(--slate-600);">
+        <strong>Demo Credentials:</strong><br>
+        Email: <code id="demo-email" style="font-weight: 600; color: var(--slate-900);">admin@example.com</code><br>
+        Password: <code id="demo-password" style="font-weight: 600; color: var(--slate-900);">password123</code>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
